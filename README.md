@@ -1,7 +1,31 @@
 # mta-sts.cyberti.com.au
 
-MTA-STS policy for cyberti.com.au (RFC 8461), served by GitHub Pages at
-https://mta-sts.cyberti.com.au/.well-known/mta-sts.txt
+MTA-STS policy for `cyberti.com.au` (RFC 8461). GitHub Pages serves it at
+https://mta-sts.cyberti.com.au/.well-known/mta-sts.txt (HTTPS enforced).
 
-Mode is `testing`: receiving servers report TLS problems (TLS-RPT to dmarc@cyberti.com.au) but never refuse mail.
-Move to `enforce` only after a few weeks of clean reports. When the policy changes, also update the `id` in the `_mta-sts` DNS TXT record.
+This repo is separate from the website. The site's code is in
+`Cyber-Threat-Intelligence-Group/CTI-Website` (source) and
+`Alex-haj/CyberTI-Wix-Dec-26` (generated Wix code).
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `.well-known/mta-sts.txt` | The policy: mode, allowed MX hosts (`*.mail.protection.outlook.com`), `max_age` |
+| `CNAME` | The GitHub Pages custom domain |
+| `.nojekyll` | Makes Pages serve the `.well-known` folder as-is |
+
+## DNS records that go with it (Microsoft 365 DNS)
+
+| Record | Value |
+|---|---|
+| `CNAME mta-sts` | `cyber-threat-intelligence-group.github.io` |
+| `TXT _mta-sts` | `v=STSv1; id=20261214001` |
+| `TXT _smtp._tls` | `v=TLSRPTv1; rua=mailto:dmarc@cyberti.com.au` |
+
+## Changing the policy
+
+- Mode is `testing`: sending servers report TLS problems by TLS-RPT but still deliver the mail.
+- Move to `enforce` only after a few weeks of clean reports.
+- Whenever `mta-sts.txt` changes, also change the `id` in the `_mta-sts` TXT record. Otherwise senders keep their cached copy.
+- The TLS-RPT reports (and the DMARC reports) go to `dmarc@cyberti.com.au`. That address must exist as a mailbox, group or alias, or the reports bounce.
