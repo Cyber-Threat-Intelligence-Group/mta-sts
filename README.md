@@ -26,12 +26,11 @@ This repo is separate from the website. The site's code is in
 | Record | Value |
 |---|---|
 | `CNAME mta-sts` | `cyber-threat-intelligence-group.github.io` |
-| `TXT _mta-sts` | `v=STSv1; id=20261214001` |
+| `TXT _mta-sts` | `v=STSv1; id=20261220001` |
 | `TXT _smtp._tls` | `v=TLSRPTv1; rua=mailto:dmarc@cyberti.com.au` |
 
 ## Changing the policy
 
-- Mode is `testing`: sending servers report TLS problems by TLS-RPT but still deliver the mail.
-- Move to `enforce` only after a few weeks of clean reports.
+- Mode is `enforce` (since 20 Dec 2026): sending servers that support MTA-STS refuse to deliver unless the mail server presents a valid certificate for an allowed MX host.
 - Whenever `mta-sts.txt` changes, also change the `id` in the `_mta-sts` TXT record. Otherwise senders keep their cached copy.
 - The TLS-RPT reports (and the DMARC reports) go to `dmarc@cyberti.com.au`. That address must exist as a mailbox, group or alias, or the reports bounce.
