@@ -17,7 +17,7 @@ This repo is separate from the website. The site's code is in
 | File | Purpose |
 |---|---|
 | `.well-known/mta-sts.txt` | The policy: mode, allowed MX hosts (`*.mail.protection.outlook.com`), `max_age` |
-| `.well-known/security.txt` | Where to report a security problem. Its `Expires` date must be moved forward before 1 December 2027 |
+| `.well-known/security.txt` | Where to report a security problem. Its `Expires` date is moved forward on the 1st of each month by `.github/workflows/renew-security-txt.yml` |
 | `CNAME` | The GitHub Pages custom domain |
 | `.nojekyll` | Makes Pages serve the `.well-known` folder as-is |
 

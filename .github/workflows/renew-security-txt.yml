@@ -1,0 +1,22 @@
+name: Renew security.txt expiry
+# RFC 9116 requires an Expires date and recommends under a year ahead.
+# This moves it to about eleven months ahead on the 1st of every month,
+# so nobody has to remember to renew it.
+on:
+  schedule:
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move the Expires date forward
+        run: |
+          new="$(date -u -d '+335 days' +%Y-%m-%dT00:00:00.000Z)"
+          sed -i "s/^Expires: .*/Expires: ${new}/" .well-known/security.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet || { git commit -am "security.txt: Expires ${new}"; git push; }
