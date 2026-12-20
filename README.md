@@ -4,7 +4,9 @@ MTA-STS policy for `cyberti.com.au` (RFC 8461). GitHub Pages serves it at
 https://mta-sts.cyberti.com.au/.well-known/mta-sts.txt (HTTPS enforced).
 
 The repo also holds the domain's `security.txt` (RFC 9116), because the Wix
-site cannot serve a file under `/.well-known/`.
+site cannot serve a file under `/.well-known/`. The site redirects
+https://www.cyberti.com.au/.well-known/security.txt to it (Wix URL Redirect
+Manager).
 
 This repo is separate from the website. The site's code is in
 `Cyber-Threat-Intelligence-Group/CTI-Website` (source) and
