@@ -1,0 +1,17 @@
+# This repo has no packages; the only dependency is the action the monthly
+# security.txt workflow uses. It is pinned to a commit SHA and this keeps the
+# pin current. Each update is a PR a person merges: GitHub does not let
+# automation merge workflow changes.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Australia/Sydney
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "deps(actions)"
