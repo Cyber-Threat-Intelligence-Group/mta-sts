@@ -12,7 +12,12 @@ jobs:
   renew:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Checkout
+        # Plain git, not actions/checkout: this repo then depends on no action
+        # and no package, so there is nothing to keep updated.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git clone -q --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
       - name: Move the Expires date forward
         run: |
           new="$(date -u -d '+335 days' +%Y-%m-%dT00:00:00.000Z)"
