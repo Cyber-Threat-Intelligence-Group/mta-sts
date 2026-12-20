@@ -1,0 +1,6 @@
+# Security contact for cyberti.com.au (RFC 9116)
+Contact: mailto:info@cyberti.com.au
+Contact: https://www.cyberti.com.au/contact
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://mta-sts.cyberti.com.au/.well-known/security.txt

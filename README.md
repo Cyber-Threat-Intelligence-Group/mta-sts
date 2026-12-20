@@ -3,6 +3,9 @@
 MTA-STS policy for `cyberti.com.au` (RFC 8461). GitHub Pages serves it at
 https://mta-sts.cyberti.com.au/.well-known/mta-sts.txt (HTTPS enforced).
 
+The repo also holds the domain's `security.txt` (RFC 9116), because the Wix
+site cannot serve a file under `/.well-known/`.
+
 This repo is separate from the website. The site's code is in
 `Cyber-Threat-Intelligence-Group/CTI-Website` (source) and
 `Alex-haj/CyberTI-Wix-Dec-26` (generated Wix code).
@@ -12,6 +15,7 @@ This repo is separate from the website. The site's code is in
 | File | Purpose |
 |---|---|
 | `.well-known/mta-sts.txt` | The policy: mode, allowed MX hosts (`*.mail.protection.outlook.com`), `max_age` |
+| `.well-known/security.txt` | Where to report a security problem. Its `Expires` date must be moved forward before 1 December 2027 |
 | `CNAME` | The GitHub Pages custom domain |
 | `.nojekyll` | Makes Pages serve the `.well-known` folder as-is |
 
